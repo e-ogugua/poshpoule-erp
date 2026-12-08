@@ -26,7 +26,7 @@
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
     "db:seed": "tsx prisma/seed.ts",
-    "type-check": "tsc --noEmit",
+    "type-check": "prisma generate && tsc --noEmit",
     "test:e2e": "playwright test",
     "vercel:build": "./vercel-build.sh",
     "capture:hero": "node scripts/capture-hero.mjs"

@@ -32,4 +32,13 @@ jobs:
         run: pnpm type-check
 
       - name: Build
+        env:
+          DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
+          SMTP_HOST: localhost
+          SMTP_PORT: "587"
+          SMTP_USER: ci@example.com
+          SMTP_PASS: ci-not-a-secret
+          NEXTAUTH_URL: https://poshpoule-farms.vercel.app
+          NEXTAUTH_SECRET: ci-not-a-secret
+          ORDER_NOTIFICATIONS_EMAIL: orders@example.com
         run: pnpm build
