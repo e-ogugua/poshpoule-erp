@@ -48,6 +48,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_NG',
     siteName: 'PoshPOULE Farms',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'PoshPOULE Farms — premium organic poultry, eggs, and fresh produce',
+      },
+    ],
   },
 };
 
