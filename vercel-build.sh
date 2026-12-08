@@ -10,17 +10,19 @@ echo "[${TIMESTAMP}] Starting Vercel build process..."
 echo "[${TIMESTAMP}] Installing dependencies..."
 pnpm install --frozen-lockfile
 
-# Generate Prisma client
+# Generate Prisma client with the pinned CLI in node_modules.
+# `npx prisma` can download the newest major when the local binary is missing,
+# and Prisma 7 rejects `url` in schema.prisma (P1012).
 echo "[${TIMESTAMP}] Generating Prisma client..."
-npx prisma generate
+./node_modules/.bin/prisma generate
 
 # Run migrations (skip if fails)
 echo "[${TIMESTAMP}] Running database migrations..."
-NODE_ENV=production npx prisma migrate deploy || echo "[${TIMESTAMP}] Migrations skipped."
+NODE_ENV=production ./node_modules/.bin/prisma migrate deploy || echo "[${TIMESTAMP}] Migrations skipped."
 
 # Seed the database with products
 echo "[${TIMESTAMP}] Seeding database with products..."
-NODE_ENV=production npx prisma db seed || echo "[${TIMESTAMP}] Seeding failed or skipped."
+NODE_ENV=production ./node_modules/.bin/prisma db seed || echo "[${TIMESTAMP}] Seeding failed or skipped."
 
 # Build Next.js app
 echo "[${TIMESTAMP}] Building Next.js app..."

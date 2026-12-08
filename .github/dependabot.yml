@@ -20,6 +20,16 @@ updates:
     labels:
       - "dependencies"
       - "javascript"
+    # Prisma 7 drops datasource `url` in schema.prisma (P1012) and needs
+    # prisma.config.ts plus a driver adapter. Keep production on 6.x.
+    # Minor and patch updates inside 6.x are still opened.
+    ignore:
+      - dependency-name: "prisma"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "@prisma/client"
+        update-types:
+          - "version-update:semver-major"
     # Group updates by dependency name pattern
     groups:
       # Group updates for all dependencies starting with "@types/"
@@ -84,6 +94,16 @@ updates:
     labels:
       - "dependencies"
       - "javascript"
+    # Prisma 7 drops datasource `url` in schema.prisma (P1012) and needs
+    # prisma.config.ts plus a driver adapter. Keep production on 6.x.
+    # Minor and patch updates inside 6.x are still opened.
+    ignore:
+      - dependency-name: "prisma"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "@prisma/client"
+        update-types:
+          - "version-update:semver-major"
     # Group updates by dependency name pattern
     groups:
       # Group updates for all dependencies starting with "@types/"
