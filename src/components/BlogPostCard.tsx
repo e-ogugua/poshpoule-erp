@@ -93,7 +93,7 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
       <div className="mt-auto">
         <Link 
           href={`/blog/${post.slug}`} 
-          className="inline-flex items-center text-primary font-medium group-hover:text-green-700 transition-colors"
+          className="inline-flex items-center py-2.5 -my-2.5 text-primary font-medium group-hover:text-green-700 transition-colors"
           aria-label={`Read more about ${post.title}`}
         >
           Read More

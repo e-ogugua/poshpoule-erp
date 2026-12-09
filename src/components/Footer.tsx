@@ -91,7 +91,7 @@ export function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-neutral-300 hover:text-white transition-colors"
+                    className="inline-block py-2.5 -my-2.5 text-neutral-300 hover:text-white transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -108,7 +108,7 @@ export function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-neutral-300 hover:text-white transition-colors"
+                    className="inline-block py-2.5 -my-2.5 text-neutral-300 hover:text-white transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -125,7 +125,7 @@ export function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-neutral-300 hover:text-white transition-colors"
+                    className="inline-block py-2.5 -my-2.5 text-neutral-300 hover:text-white transition-colors"
                   >
                     {link.name}
                   </Link>

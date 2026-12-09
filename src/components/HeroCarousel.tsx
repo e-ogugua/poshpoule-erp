@@ -92,7 +92,7 @@ export function HeroCarousel({ slides, interval = 6000 }: HeroCarouselProps) {
                       type="button"
                       onClick={() => goToSlide(index)}
                       aria-label={`Go to slide ${index + 1}`}
-                      className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                      className={`relative before:absolute before:-inset-y-4 before:-inset-x-1 before:content-[''] h-2.5 w-2.5 rounded-full transition-colors ${
                         index === currentIndex ? 'bg-white' : 'bg-white/50 hover:bg-white/80'
                       }`}
                     />
