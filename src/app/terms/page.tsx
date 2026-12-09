@@ -85,7 +85,7 @@ export default function TermsPage() {
               <div className="bg-neutral-50 p-6 rounded-lg">
                 <p className="text-neutral-600">
                   <strong>Email:</strong> info@poshpoule.com<br />
-                  <strong>Phone:</strong> +234 800 000 0000<br />
+                  <strong>Phone:</strong> +234 812 239 4397<br />
                   <strong>Address:</strong> Farm Location, Nigeria
                 </p>
               </div>
