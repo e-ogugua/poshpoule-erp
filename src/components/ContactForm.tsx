@@ -119,7 +119,7 @@ export function ContactForm() {
               value={formData.email}
               onChange={handleChange}
               className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm p-2 border"
-              placeholder="your.email@example.com"
+              placeholder="chinedu.okafor@gmail.com"
             />
           </div>
         </div>

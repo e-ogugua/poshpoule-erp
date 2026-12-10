@@ -240,7 +240,7 @@ export default async function Home() {
               Ready to Experience Pure Goodness?
             </h2>
             <p className="text-lg md:text-xl opacity-90 mb-8 max-w-2xl mx-auto">
-              Join hundreds of families who trust PoshPOULE for their fresh, organic food needs.
+              Fresh, organic eggs and farm produce from our farm in Enugu, ready for pre-order.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/preorder" className="bg-white text-primary px-8 py-3 rounded-lg font-medium hover:bg-neutral-100 transition-colors">

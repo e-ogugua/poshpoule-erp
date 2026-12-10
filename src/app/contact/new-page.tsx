@@ -267,7 +267,7 @@ export default function ContactPage() {
                           required
                           aria-required="true"
                           className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition"
-                          placeholder="John Doe"
+                          placeholder="Chinedu Okafor"
                           aria-describedby="name-help"
                         />
                         <div id="name-help" className="sr-only">Enter your full name as it appears on official documents</div>
