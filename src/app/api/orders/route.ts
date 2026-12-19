@@ -1,11 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 import { sendOrderNotificationEmail } from '@/lib/email';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/auth';
 
 const prisma = new PrismaClient();
 
 export async function GET() {
   try {
+    // Order lists contain customer PII — admin session required.
+    const session = await getServerSession(authOptions);
+    if (!session?.user || session.user.role !== 'admin') {
+      return new NextResponse('Unauthorized', { status: 401 });
+    }
     const orders = await prisma.order.findMany({
       orderBy: {
         createdAt: 'desc'
