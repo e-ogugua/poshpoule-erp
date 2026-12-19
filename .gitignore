@@ -158,3 +158,9 @@ yarn-error.log*
 
 # Production environment variables
 .env.production
+
+# Local data stores (never commit customer data or password hashes)
+db/data.json
+db/data.json.backup
+prisma/dev.db
+prisma/dev.db-journal
