@@ -13,9 +13,6 @@ updates:
       time: "09:00"
       # Use UTC timezone (default)
       timezone: "UTC"
-    # Assign reviewers to pull requests
-    reviewers:
-      - "your-github-username"
     # Add labels to pull requests
     labels:
       - "dependencies"
@@ -36,10 +33,12 @@ updates:
       types:
         patterns:
           - "@types/*"
-      # Group updates for all dependencies
-      all:
+      # Group patch updates only. Minor/major migrations stay individually reviewable.
+      patch-updates:
         patterns:
           - "*"
+        update-types:
+          - "patch"
     # Allow up to 10 open pull requests for version updates
     open-pull-requests-limit: 10
     # Rebase existing PRs when they become outdated
@@ -53,8 +52,6 @@ updates:
       day: "monday"
       time: "09:30"
       timezone: "UTC"
-    reviewers:
-      - "your-github-username"
     labels:
       - "dependencies"
       - "github-actions"
@@ -69,76 +66,6 @@ updates:
       day: "tuesday"
       time: "09:00"
       timezone: "UTC"
-    reviewers:
-      - "your-github-username"
-    labels:
-      - "dependencies"
-      - "docker"
-    open-pull-requests-limit: 5
-    rebase-strategy: "auto"
-
-# Configuration for version updates
-version: 2
-updates:
-  # Enable version updates for npm
-  - package-ecosystem: "npm"
-    # Look for `package.json` and `pnpm-lock.yaml` in the `root` directory
-    directory: "/"
-    # Check for updates once a week
-    schedule:
-      interval: "weekly"
-    # Assign reviewers to pull requests
-    reviewers:
-      - "your-github-username"
-    # Add labels to pull requests
-    labels:
-      - "dependencies"
-      - "javascript"
-    # Prisma 7 drops datasource `url` in schema.prisma (P1012) and needs
-    # prisma.config.ts plus a driver adapter. Keep production on 6.x.
-    # Minor and patch updates inside 6.x are still opened.
-    ignore:
-      - dependency-name: "prisma"
-        update-types:
-          - "version-update:semver-major"
-      - dependency-name: "@prisma/client"
-        update-types:
-          - "version-update:semver-major"
-    # Group updates by dependency name pattern
-    groups:
-      # Group updates for all dependencies starting with "@types/"
-      types:
-        patterns:
-          - "@types/*"
-      # Group updates for all dependencies
-      all:
-        patterns:
-          - "*"
-    # Allow up to 10 open pull requests for version updates
-    open-pull-requests-limit: 10
-    # Rebase existing PRs when they become outdated
-    rebase-strategy: "auto"
-
-  # Enable version updates for GitHub Actions
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    reviewers:
-      - "your-github-username"
-    labels:
-      - "dependencies"
-      - "github-actions"
-    open-pull-requests-limit: 5
-    rebase-strategy: "auto"
-
-  # Enable version updates for Docker
-  - package-ecosystem: "docker"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    reviewers:
-      - "your-github-username"
     labels:
       - "dependencies"
       - "docker"
