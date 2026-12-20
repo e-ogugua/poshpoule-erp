@@ -1,6 +1,6 @@
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { readDatabase } from '@/lib/database-server';
+import { readOptionalDatabase } from '@/lib/database-server';
 import Link from 'next/link';
 import {
   Package,
@@ -31,9 +31,11 @@ interface Order {
   createdAt: string;
 }
 
+export const dynamic = 'force-dynamic';
+
 export default function AdminOrders() {
-  const data = readDatabase();
-  const orders = data.orders;
+  const data = readOptionalDatabase();
+  const orders = data?.orders ?? [];
 
   const formatPrice = (amount: number) => {
     return `₦${amount.toLocaleString()}`;
@@ -222,7 +224,9 @@ export default function AdminOrders() {
               {orders.length === 0 && (
                 <div className="text-center py-12">
                   <ShoppingCart className="h-12 w-12 text-neutral-400 mx-auto mb-4" />
-                  <p className="text-neutral-500">No orders found</p>
+                  <p className="text-neutral-500">
+                    {data ? 'No orders found' : 'Order data is currently unavailable.'}
+                  </p>
                 </div>
               )}
             </div>

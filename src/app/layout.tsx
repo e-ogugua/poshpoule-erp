@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/playfair-display';
 import { headers } from 'next/headers';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/auth';
@@ -8,21 +9,6 @@ import { validateEnvironment } from '@/lib/env-validation';
 import './globals.css';
 import LayoutClient from '@/components/LayoutClient';
 import React from 'react';
-
-// Configure fonts with Next.js font optimization
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-playfair-display',
-  display: 'swap',
-});
 
 // Define viewport settings
 export const viewport: Viewport = {
@@ -105,7 +91,7 @@ export default async function RootLayout({
   const bodyClass = isAdmin ? 'min-h-screen bg-background font-sans antialiased bg-gray-100' : 'min-h-screen bg-background font-sans antialiased';
 
   return (
-    <html lang="en" className={`${inter.variable} ${playfairDisplay.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={bodyClass}>
         <AuthProvider session={session}>
           <LayoutClient session={session}>

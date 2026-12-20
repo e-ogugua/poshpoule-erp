@@ -6,7 +6,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { HeroCarousel } from '@/components/HeroCarousel';
 import FeaturedProducts from '@/components/FeaturedProducts';
-import { readDatabase } from '@/lib/database-server';
+import { readOptionalDatabase } from '@/lib/database-server';
 import { Product } from '@/types/product';
 
 type Testimonial = {
@@ -63,13 +63,13 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 async function getHomePageData(): Promise<HomePageData> {
-  const data = readDatabase();
+  const data = readOptionalDatabase();
   
   return {
-    products: data.products || [],
-    testimonials: data.testimonials?.filter(t => t.featured) || [],
-    settings: data.settings || { siteName: 'PoshPOULE Farms', slogan: 'Pure. Healthy. Sustainable.' },
-    whyChooseUs: data.whyChooseUs || []
+    products: data?.products || [],
+    testimonials: data?.testimonials?.filter(t => t.featured) || [],
+    settings: data?.settings || { siteName: 'PoshPOULE Farms', slogan: 'Pure. Healthy. Sustainable.' },
+    whyChooseUs: data?.whyChooseUs || []
   };
 }
 
