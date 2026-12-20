@@ -5,7 +5,7 @@ import { headers } from 'next/headers';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/auth';
 import { AuthProvider } from '@/providers/AuthProvider';
-import { validateEnvironment } from '@/lib/env-validation';
+import { isReadOnlyPreview, validateEnvironment } from '@/lib/env-validation';
 import './globals.css';
 import LayoutClient from '@/components/LayoutClient';
 import React from 'react';
@@ -83,10 +83,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Validate environment variables early - this will throw if any are missing
-  validateEnvironment();
+  const preview = isReadOnlyPreview();
+  if (!preview) validateEnvironment();
 
-  const session = await getServerSession(authOptions);
+  const session = preview ? null : await getServerSession(authOptions);
   const isAdmin = await isAdminRoute();
   const bodyClass = isAdmin ? 'min-h-screen bg-background font-sans antialiased bg-gray-100' : 'min-h-screen bg-background font-sans antialiased';
 
@@ -94,6 +94,11 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={bodyClass}>
         <AuthProvider session={session}>
+          {preview && (
+            <aside role="status" className="bg-amber-100 p-2 text-center text-black">
+              Read-only preview. Sign-in, orders and other online services are unavailable.
+            </aside>
+          )}
           <LayoutClient session={session}>
             {children}
           </LayoutClient>

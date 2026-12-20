@@ -16,13 +16,17 @@ pnpm install --frozen-lockfile
 echo "[${TIMESTAMP}] Generating Prisma client..."
 ./node_modules/.bin/prisma generate
 
-# Run migrations (skip if fails)
-echo "[${TIMESTAMP}] Running database migrations..."
-NODE_ENV=production ./node_modules/.bin/prisma migrate deploy || echo "[${TIMESTAMP}] Migrations skipped."
+if [[ "${VERCEL_ENV:-}" == "preview" && -z "${DATABASE_URL:-}" ]]; then
+  echo "Read-only preview, skipping database setup."
+else
+  # Run migrations (skip if fails)
+  echo "[${TIMESTAMP}] Running database migrations..."
+  NODE_ENV=production ./node_modules/.bin/prisma migrate deploy || echo "[${TIMESTAMP}] Migrations skipped."
 
-# Seed the database with products
-echo "[${TIMESTAMP}] Seeding database with products..."
-NODE_ENV=production ./node_modules/.bin/prisma db seed || echo "[${TIMESTAMP}] Seeding failed or skipped."
+  # Seed the database with products
+  echo "[${TIMESTAMP}] Seeding database with products..."
+  NODE_ENV=production ./node_modules/.bin/prisma db seed || echo "[${TIMESTAMP}] Seeding failed or skipped."
+fi
 
 # Build Next.js app
 echo "[${TIMESTAMP}] Building Next.js app..."
