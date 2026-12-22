@@ -1,3 +1,4 @@
+import { isReadOnlyPreview } from './lib/env-validation';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { getToken } from 'next-auth/jwt';
@@ -39,6 +40,16 @@ export async function middleware(request: NextRequest) {
   const url = request.nextUrl;
   const currentPath = url.pathname;
   
+  const api = currentPath === '/api' || currentPath.startsWith('/api/');
+  if (isReadOnlyPreview() && (api || currentPath.startsWith('/admin') ||
+      currentPath.startsWith('/login') || !['GET', 'HEAD'].includes(request.method))) {
+    return new NextResponse('Service unavailable in read-only preview', { status: 503 });
+  }
+  // Keep the existing exclusions for non-auth APIs and login outside preview.
+  if ((api && !currentPath.startsWith('/api/auth')) || currentPath.startsWith('/login')) {
+    return NextResponse.next();
+  }
+
   // Skip middleware for public paths
   if (publicPaths.some(path => currentPath.startsWith(path))) {
     return NextResponse.next();
@@ -112,17 +123,5 @@ export async function middleware(request: NextRequest) {
 }
 // Apply to all routes
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for the ones starting with:
-     * - api (API routes) - except /api/auth
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - login page
-     */
-    '/((?!api/(?!auth)|_next/static|_next/image|favicon.ico|login).*)',
-    // specifically include all admin routes
-    '/admin/:path*',
-  ],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
 };

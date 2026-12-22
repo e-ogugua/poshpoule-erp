@@ -11,7 +11,9 @@ async function readDatabase() {
     const fileContents = await fs.promises.readFile(DB_PATH, 'utf8');
     return JSON.parse(fileContents);
   } catch (error) {
-    console.error('Error reading database:', error);
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') {
+      console.error('Error reading database:', error);
+    }
     return { blogPosts: [] };
   }
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { PrismaClient } from '@prisma/client';
 import { setCORSHeaders } from '@/lib/headers';
+import { requireAdmin } from '@/lib/admin-auth';
 
 const prisma = new PrismaClient();
 
@@ -100,6 +101,11 @@ export async function POST(request: NextRequest) {
   const timeout = setTimeout(() => controller.abort(), 10000);
 
   try {
+    const admin = await requireAdmin();
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const productData = await request.json();
 
     // Validate required fields

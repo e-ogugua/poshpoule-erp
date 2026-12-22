@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --font-inter: 'Inter Variable';
+  --font-playfair-display: 'Playfair Display Variable';
   --color-primary: #1F6E3A;
   --color-accent: #D4AF37;
   --color-highlight: #FFD44D;

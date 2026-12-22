@@ -162,6 +162,14 @@ export interface Database {
 let cachedData: Database | null = null;
 
 export function readDatabase(): Database {
+  const data = readOptionalDatabase();
+  if (!data) throw new Error('Database file is unavailable');
+  return data;
+}
+
+// Read-only pages may run without the local JSON store. Never cache an
+// empty replacement or allow a missing file to become a writable database.
+export function readOptionalDatabase(): Database | null {
   if (cachedData) {
     return cachedData;
   }
@@ -174,6 +182,7 @@ export function readDatabase(): Database {
     }
     return cachedData;
   } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
     console.error('Error reading database:', error);
     throw new Error('Failed to read database');
   }

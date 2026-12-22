@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { readDatabase, writeDatabase } from '@/lib/database';
+import { requireAdmin, unauthorizedResponse } from '@/lib/admin-auth';
 
 export async function GET() {
   try {
+    if (!(await requireAdmin())) {
+      return unauthorizedResponse();
+    }
     const data = readDatabase();
     const subscribers = data.blogSubscribers || [];
 

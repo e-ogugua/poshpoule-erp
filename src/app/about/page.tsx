@@ -3,11 +3,11 @@ import { Footer } from '@/components/Footer';
 import Link from 'next/link';
 import { Heart, Leaf, Users, Award } from 'lucide-react';
 import Image from 'next/image';
-import { readDatabase } from '@/lib/database-server';
+import { readOptionalDatabase } from '@/lib/database-server';
 
 export default function AboutPage() {
-  const data = readDatabase();
-  const teamMembers = data.authors || []; // Use authors data instead of teamMembers
+  const data = readOptionalDatabase();
+  const teamMembers = data?.authors || []; // Use authors data instead of teamMembers
 
   const values = [
     {
@@ -67,7 +67,7 @@ export default function AboutPage() {
                   Our Mission
                 </h2>
                 <p className="text-body text-lg mb-6">
-                  {data.settings?.mission || 'At PoshPOULE Farms, our mission is to revolutionize agriculture by combining traditional farming wisdom with modern sustainable practices. We believe that healthy food should be accessible to everyone, and we are committed to growing the purest, most nutritious products while caring for our environment.'}
+                  {data?.settings?.mission || 'At PoshPOULE Farms, our mission is to revolutionize agriculture by combining traditional farming wisdom with modern sustainable practices. We believe that healthy food should be accessible to everyone, and we are committed to growing the purest, most nutritious products while caring for our environment.'}
                 </p>
                 <p className="text-body text-lg mb-6">
                   Every egg, every vegetable, every piece of fruit that leaves our farm carries our promise of quality, sustainability, and care for both the consumer and the planet.
@@ -124,7 +124,7 @@ export default function AboutPage() {
               </h2>
               <div className="prose prose-lg mx-auto text-body">
                 <p className="mb-6">
-                  {data.settings?.story || 'Founded in 2015, PoshPOULE® Farms Ltd was founded out of a deep passion for healthy living and food security. What began as a small family homestead with a few chickens and a vegetable patch has grown into a diversified organic agribusiness. Rooted in our tradition of growing what we eat the purest way possible, we now produce premium poultry, fresh eggs, vegetables, fruits, and crops through sustainable and transparent farming practices.'}
+                  {data?.settings?.story || 'Founded in 2015, PoshPOULE® Farms Ltd was founded out of a deep passion for healthy living and food security. What began as a small family homestead with a few chickens and a vegetable patch has grown into a diversified organic agribusiness. Rooted in our tradition of growing what we eat the purest way possible, we now produce premium poultry, fresh eggs, vegetables, fruits, and crops through sustainable and transparent farming practices.'}
                 </p>
               </div>
             </div>

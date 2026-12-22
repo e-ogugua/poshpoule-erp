@@ -28,6 +28,11 @@ function getMissingEnvVars(): string[] {
   return requiredVars.filter(varName => !process.env[varName]);
 }
 
+// Unconfigured Vercel previews can render public pages without service credentials.
+export function isReadOnlyPreview(): boolean {
+  return process.env.VERCEL_ENV === 'preview' && !process.env.DATABASE_URL;
+}
+
 export function validateEnvironment(): void {
   const missingVars = getMissingEnvVars();
 

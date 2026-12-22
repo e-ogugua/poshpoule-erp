@@ -1,5 +1,5 @@
 # Stage 1: Build the application
-FROM node:18-alpine AS builder
+FROM node:22-alpine AS builder
 
 # Set working directory
 WORKDIR /app
@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml* ./
 
 # Install pnpm
-RUN npm install -g pnpm
+RUN npm install -g pnpm@10.17.1
 
 # Install dependencies
 RUN pnpm install --frozen-lockfile
@@ -20,13 +20,13 @@ COPY . .
 RUN pnpm build
 
 # Stage 2: Create the production image
-FROM node:18-alpine AS runner
+FROM node:22-alpine AS runner
 
 # Set working directory
 WORKDIR /app
 
 # Install pnpm
-RUN npm install -g pnpm
+RUN npm install -g pnpm@10.17.1
 
 # Copy necessary files from builder
 COPY --from=builder /app/next.config.js ./
