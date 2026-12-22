@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getProductBySlug } from '@/lib/db-utils';
+import { requireAdmin, unauthorizedResponse } from '@/lib/admin-auth';
 
 export async function GET(
   request: NextRequest,
@@ -38,6 +39,9 @@ export async function PUT(
 ) {
   const params = await context.params;
   try {
+    if (!(await requireAdmin())) {
+      return unauthorizedResponse();
+    }
     const { readDatabase, writeDatabase, getNextId } = await import('@/lib/database');
     const data = readDatabase();
     const productData = await request.json();
@@ -85,6 +89,9 @@ export async function DELETE(
 ) {
   const params = await context.params;
   try {
+    if (!(await requireAdmin())) {
+      return unauthorizedResponse();
+    }
     const { readDatabase, writeDatabase } = await import('@/lib/database');
     const data = readDatabase();
     

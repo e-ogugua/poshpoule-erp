@@ -23,9 +23,14 @@ else
   echo "[${TIMESTAMP}] Running database migrations..."
   NODE_ENV=production ./node_modules/.bin/prisma migrate deploy || echo "[${TIMESTAMP}] Migrations skipped."
 
-  # Seed the database with products
-  echo "[${TIMESTAMP}] Seeding database with products..."
-  NODE_ENV=production ./node_modules/.bin/prisma db seed || echo "[${TIMESTAMP}] Seeding failed or skipped."
+  # Seed the database with products — opt-in only. Seeding writes catalog
+  # rows, so it must never run implicitly against a shared/production DB.
+  if [[ "${SEED_ON_BUILD:-false}" == "true" ]]; then
+    echo "[${TIMESTAMP}] Seeding database with products (SEED_ON_BUILD=true)..."
+    NODE_ENV=production ./node_modules/.bin/prisma db seed || echo "[${TIMESTAMP}] Seeding failed or skipped."
+  else
+    echo "[${TIMESTAMP}] Skipping database seed (set SEED_ON_BUILD=true to enable)."
+  fi
 fi
 
 # Build Next.js app

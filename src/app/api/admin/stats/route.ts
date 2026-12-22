@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readDatabase } from '@/lib/database-server';
+import { requireAdmin, unauthorizedResponse } from '@/lib/admin-auth';
 
 interface StatsResponse {
   totalOrders: number;
@@ -12,6 +13,9 @@ export const dynamic = 'force-dynamic'; // Ensure we get fresh data on every req
 
 export async function GET() {
   try {
+    if (!(await requireAdmin())) {
+      return unauthorizedResponse();
+    }
     const data = readDatabase();
     
     if (!data) {
